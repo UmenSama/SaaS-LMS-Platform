@@ -12,9 +12,11 @@ export const getSubjectColor = (subject: string) => {
 };
 
 export const configureAssistant = (voice: string, style: string) => {
-  const voiceId = voices[voice as keyof typeof voices][
-          style as keyof (typeof voices)[keyof typeof voices]
-          ] || "sarah";
+  // The form saves style as "Formal"/"Casual", but the voices map uses
+  // lowercase keys, so normalise both before the lookup.
+  const voiceKey = voice.toLowerCase() as keyof typeof voices;
+  const styleKey = style.toLowerCase() as keyof (typeof voices)[keyof typeof voices];
+  const voiceId = voices[voiceKey]?.[styleKey] || "sarah";
 
   const vapiAssistant: CreateAssistantDTO = {
     name: "Companion",
