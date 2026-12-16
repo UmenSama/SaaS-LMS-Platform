@@ -108,7 +108,7 @@ const CompanionComponent = ({companionId, subject, topic, name, userName,
                 clientMessages: ['transcript'],
                 serverMessages: []
             }
-            //@ts-expect-error
+            // @ts-expect-error The Vapi SDK types clientMessages as a single string, but the API expects an array
             vapi.start(configureAssistant(voice,style),assistantOverrides)
         }
 

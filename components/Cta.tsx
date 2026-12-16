@@ -6,7 +6,7 @@ const Cta = () => {
     <section className="cta-section">
         <div className = "cta-badge">Start learning your way</div>
         <h2 className="text-3xl font-bold">
-            Unlock your child's full potential with personalized learning
+            Unlock your child&apos;s full potential with personalized learning
         </h2>
         <p>
             Our AI-powered tutors are here to help your child achieve academic success.
