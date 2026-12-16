@@ -127,27 +127,6 @@ export const addToSessionHistory = async (companionId: string) => {
 };
 
 /**
- * getRecentSessions
- * ---------------------------------------------
- * Returns the most recent sessions across all users, joined with the full companion row.
- * Uses a foreign-table select syntax: `companions:companion_id (*)`.
- *
- * @param limit - max rows to return (default 10)
- * @returns Array of companion rows (flattened from the join)
- */
-export const getRecentSessions = async (limit = 10) => {
-  const supabase = createSupabaseClient();
-  const { data, error } = await supabase
-    .from("session_history")
-    .select(`companions:companion_id (*)`)
-    .order("created_at", { ascending: false })
-    .limit(limit);
-
-  if (error) throw new Error(error.message);
-  return data.map(({ companions }) => companions);
-};
-
-/**
  * getUserSessions
  * ---------------------------------------------
  * Returns the most recent sessions for a specific user, joined with the full companion row.

@@ -2,13 +2,16 @@ import React from 'react'
 import CompanionCard from '../components/CompanionCard';
 import CompanionsList from '@/components/CompanionsList';
 import Cta from '@/components/Cta';
-import { getAllCompanions, getRecentSessions } from '@/lib/actions/companion.actions';
-import { getSubjectColor } from '@/lib/utils';
+import { auth } from '@clerk/nextjs/server';
+import { getAllCompanions, getUserSessions } from '@/lib/actions/companion.actions';
+import { cn, getSubjectColor } from '@/lib/utils';
 
 const Page = async () => {
 
   const companions = await getAllCompanions({limit:3});
-  const recentSessionsCompanions = await getRecentSessions(10)
+  // Sessions are private (RLS), so only show the signed-in user's own history.
+  const { userId } = await auth();
+  const recentSessionsCompanions = userId ? await getUserSessions(userId, 10) : [];
 
   return (
     <main>
@@ -26,12 +29,14 @@ const Page = async () => {
 
       </section>
       
-     <section className = "home-section">
-      <CompanionsList
-        title="Recently Completed Sessions"
-        companions = {recentSessionsCompanions}
-        classNames = "w-2/3 max-lg:w-full"//
-      />
+     <section className={cn("home-section", !userId && "justify-center")}>
+      {userId && (
+        <CompanionsList
+          title="Your Recent Sessions"
+          companions = {recentSessionsCompanions}
+          classNames = "w-2/3 max-lg:w-full"
+        />
+      )}
       <Cta/>
      </section>
 
